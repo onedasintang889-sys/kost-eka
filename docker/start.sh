@@ -16,18 +16,15 @@ if [ -z "$APP_KEY" ]; then
     export APP_KEY
 fi
 
-# Database SQLite: buat file + isi data awal hanya saat pertama kali
-DB_FILE="${DB_DATABASE:-/var/www/html/storage/database.sqlite}"
-BARU=0
-if [ ! -f "$DB_FILE" ]; then
-    touch "$DB_FILE"
-    BARU=1
+# SQLite: pastikan file database ada. MySQL: dilewati (database disediakan Railway).
+if [ "${DB_CONNECTION:-sqlite}" = "sqlite" ]; then
+    DB_FILE="${DB_DATABASE:-/var/www/html/storage/database.sqlite}"
+    [ -f "$DB_FILE" ] || touch "$DB_FILE"
 fi
 
 php artisan migrate --force
-if [ "$BARU" = "1" ]; then
-    php artisan db:seed --force
-fi
+# Isi akun admin, pengaturan, dan kamar contoh hanya jika database masih kosong
+php artisan kost:siapkan
 
 php artisan config:cache
 php artisan route:cache
