@@ -24,7 +24,7 @@
         .sign { display:flex; justify-content:space-between; margin-top:36px; text-align:center; font-size:13px; }
         .sign .line { margin-top:56px; border-top:1px solid #1e293b; padding-top:4px; min-width:160px; font-weight:600; }
         .tools { max-width:640px; margin:0 auto 14px; display:flex; gap:8px; }
-        button, a.btn { padding:9px 16px; border:0; border-radius:8px; background:#6366f1; color:#fff; font-weight:600; cursor:pointer; text-decoration:none; font-size:14px; }
+        button, a.btn { padding:9px 16px; border:0; border-radius:8px; background:#0f766e; color:#fff; font-weight:600; cursor:pointer; text-decoration:none; font-size:14px; }
         a.btn { background:#e2e8f0; color:#1e293b; }
         @media print { body { background:#fff; padding:0; } .tools { display:none; } .kw { border:0; } }
     </style>

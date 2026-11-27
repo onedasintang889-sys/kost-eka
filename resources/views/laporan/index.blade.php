@@ -57,7 +57,7 @@
                 <div class="d-flex justify-content-between small mb-1">
                     <span class="fw-semibold">{{ $kat }}</span><span class="text-secondary">{{ Fmt::rupiah($nilai) }} ({{ $persen }}%)</span>
                 </div>
-                <div class="progress" style="height:8px"><div class="progress-bar" style="width:{{ $persen }}%;background:#6366f1"></div></div>
+                <div class="progress" style="height:8px"><div class="progress-bar" style="width:{{ $persen }}%;background:#0f766e"></div></div>
             </div>
         @empty
             <p class="text-center text-secondary mb-0">Belum ada pengeluaran</p>
